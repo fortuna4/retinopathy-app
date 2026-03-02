@@ -1,0 +1,13 @@
+.venv/
+.venv311/
+__pycache__/
+*.pyc
+.idea/
+*.keras
+*.h5
+*.save
+*.png
+retinopathy_project/data/
+retinopathy_weights.weights.h5
+retinopathy_model.json
+scaler.save
