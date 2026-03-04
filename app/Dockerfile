@@ -6,8 +6,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
-COPY retinopathy_model.json .
-COPY retinopathy_weights.weights.h5 .
+COPY retinopathy_model.h5 .
 COPY scaler.save .
 
 EXPOSE 8501

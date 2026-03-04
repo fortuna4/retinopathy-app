@@ -1,24 +1,16 @@
 import streamlit as st
 import numpy as np
 import tensorflow as tf
-from tensorflow.keras.models import model_from_json
 import joblib
-
 
 # ==================== ЗАГРУЗКА МОДЕЛИ И SCALER ====================
 @st.cache_resource
 def load_model():
-    with open('retinopathy_model.json', 'r') as json_file:
-        model_json = json_file.read()
-    model = model_from_json(model_json)
-    model.load_weights('retinopathy_weights.weights.h5')
-    return model
-
+    return tf.keras.models.load_model('retinopathy_model.h5')
 
 @st.cache_resource
 def load_scaler():
     return joblib.load('scaler.save')
-
 
 model = load_model()
 scaler = load_scaler()
